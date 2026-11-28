@@ -1,4 +1,9 @@
 # Publish the static site to GitHub Pages on each push to main.
+#
+# Two jobs:
+# - "build" uploads the site as a Pages artifact.
+# - "deploy" starts after "build" and publishes that artifact.
+# The split gives GitHub time to list the artifact before the deploy reads it.
 name: Deploy to GitHub Pages
 
 on:
@@ -16,16 +21,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
