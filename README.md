@@ -10,7 +10,6 @@ The site is plain HTML, CSS and JavaScript. It has no build step.
 - `main.js` — the script that writes the content of `data.js` into the page.
 - `styles.css` — the layout, the type and the colors.
 - `assets/img/` — the photo and the icon.
-- `assets/docs/cv.pdf` — the CV.
 
 ## Change the content
 

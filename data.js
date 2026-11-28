@@ -22,7 +22,6 @@ window.CV = {
     { label: 'scholar', url: 'https://scholar.google.com/citations?user=LQNc3foAAAAJ&hl=es' },
     { label: 'github', url: 'https://github.com/AndresLaverdeMarin' },
     { label: 'orcid', url: 'https://orcid.org/0000-0002-9578-4412' },
-    { label: 'cv', url: 'assets/docs/cv.pdf' },
   ],
 
   about: [
