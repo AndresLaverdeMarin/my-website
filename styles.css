@@ -1,0 +1,278 @@
+/* ============================================================
+   STYLES — layout, type and colors.
+   The variables in :root control most of the look.
+   ============================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Palette (light) */
+  --bg: #fafaf7;
+  --fg: #1a1a1a;
+  --muted: #8a8780;
+  --rule: #e8e5de;
+  --tick: #bbbbbb;
+  --photo-bg: #e8e5de;
+  --hover-bg: rgba(0, 0, 0, 0.02);
+
+  /* Accent: violet #2C1492 (OKLCH hue 278) */
+  --accent: #2c1492;
+  --accent-bg: #e9edff;
+
+  /* Type: the system monospace stack */
+  --font: Monaco, "SF Mono", SFMono-Regular, Menlo, ui-monospace, "Cascadia Code", Consolas, "Liberation Mono", monospace;
+  --fs-body: 14px;
+
+  /* Space */
+  --gap: 80px;
+  --gutter: 40px;
+  --page-max-width: 720px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413;
+    --fg: #e8e6e1;
+    --muted: #8f8c85;
+    --rule: #2c2b28;
+    --tick: #55534e;
+    --photo-bg: #2c2b28;
+    --hover-bg: rgba(255, 255, 255, 0.03);
+    /* Lighter tint of the same hue, for contrast on the dark background */
+    --accent: #929bf5;
+    --accent-bg: #222546;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--fg);
+  font-feature-settings: "liga" 0, "calt" 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---- Layout ---- */
+.page {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 120px var(--gutter);
+}
+
+/* ---- Side rail ---- */
+.rail-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100vh;
+  z-index: 5;
+  pointer-events: none;
+}
+.rail {
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-12px, -50%);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.rail.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(0, -50%);
+}
+.rail a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  line-height: 1.2;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .18s;
+}
+.rail a:hover { color: var(--fg); }
+.rail a .tick {
+  flex-shrink: 0;
+  width: 6px;
+  height: 1px;
+  background: var(--tick);
+  transition: width .2s, background .2s;
+}
+.rail a.active { color: var(--accent); font-weight: 700; }
+.rail a.active .tick { width: 16px; background: var(--accent); }
+
+/* ---- Hero ---- */
+.hero {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  margin-bottom: 36px;
+}
+.hero .photo {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--photo-bg);
+}
+.hero .photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero .who { flex: 1; padding-top: 6px; }
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.3px;
+}
+.hero .role-line {
+  margin-bottom: 20px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.hero .link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14px;
+}
+
+/* ---- About ---- */
+.about-body p { margin: 0 0 16px; }
+.about-body p:last-child { margin-bottom: 0; }
+
+/* ---- Sections ---- */
+section[data-sec] {
+  padding-top: var(--gap);
+  scroll-margin-top: 32px;
+}
+section[data-sec="about"] { padding-top: 0; }
+.section-title {
+  margin: 0 0 24px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---- Entries: education, experience, teaching, awards ---- */
+.entry {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  column-gap: 24px;
+  margin-bottom: 22px;
+}
+.entry .left {
+  padding-top: 1px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.entry .title { font-weight: 700; }
+.entry .sub { font-size: 13px; color: var(--muted); }
+.entry .detail { margin-top: 4px; font-size: 13px; white-space: pre-line; }
+
+/* ---- News ---- */
+.news-grid {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  row-gap: 12px;
+  column-gap: 24px;
+}
+.news-grid .date { color: var(--muted); }
+
+/* ---- Publications and talks ---- */
+.pubs { display: flex; flex-direction: column; gap: 24px; }
+.pub .pub-title {
+  margin-bottom: 4px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--accent);
+}
+.pub .pub-authors { margin-bottom: 2px; font-size: 13px; }
+.pub .pub-venue { font-size: 13px; color: var(--muted); }
+.pub .pub-venue em { color: var(--fg); }
+.pub .pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 12px;
+}
+.pub .pub-links a:hover { text-decoration: none; background: var(--accent-bg); }
+.pub .pub-links .bracket { color: var(--muted); }
+.pub .authors-toggle {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+}
+.pub .authors-toggle:hover { text-decoration: underline; }
+
+/* ---- Footer ---- */
+footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 80px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---- Hide the rail when it does not fit beside the column ----
+   main.js adds .no-room after it measures the free space. */
+.rail-wrap.no-room .rail { visibility: hidden; }
+
+/* ---- Mobile ---- */
+@media (max-width: 640px) {
+  :root { --gutter: 16px; --gap: 48px; --fs-body: 14px; }
+  .page { padding: 64px var(--gutter) 80px; }
+  .hero { flex-direction: column; gap: 20px; }
+  .hero .photo { width: 84px; height: 84px; }
+  .hero h1 { font-size: 22px; }
+  .hero .link-row { gap: 6px 14px; }
+  .entry { grid-template-columns: 1fr; }
+  .entry .left { padding-top: 0; margin-bottom: 2px; font-size: 12px; }
+  .news-grid { grid-template-columns: 1fr; row-gap: 4px; }
+  .news-grid .date { font-size: 12px; }
+  .news-grid .date:not(:first-child) { margin-top: 10px; }
+  .rail-wrap { display: none; }
+  footer { flex-direction: column; gap: 6px; }
+}
