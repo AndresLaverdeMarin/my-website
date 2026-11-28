@@ -185,7 +185,7 @@ window.CV = {
   ],
 
   research: [
-    { when: 'May 2020 — Present', title: 'Joint Research Centre (European Commission)', sub: 'Scientific Project Officer, Sustainable Transport Unit', detail: 'Data analysis and modelling from real-world test campaigns. Cloud-based transport analytics on AWS and Google Cloud. ML for energy-saving applications in transport. Regulatory software tools for WLTP.' },
+    { when: 'May 2020 — Present', title: 'Joint Research Centre (European Commission)', sub: 'Scientific Project Officer', detail: 'I apply computational social science to the transition to electric vehicles (EVs). I use natural language processing and large language models to measure public discourse on EVs in social media across EU regions. I identify adoption barriers and topic frames, and I compare them with regional income and EV adoption. I also compared public and expert perceptions of electrified vehicles in the EU.' },
     { when: 'Oct 2025 — Nov 2025', title: 'University of Konstanz, Social Data Science Lab', sub: 'Research Visitor', detail: 'Information and opinion propagation through LLM systems. Social media data analysis across platforms. Misinformation propagation patterns.' },
     { when: 'Mar 2024', title: 'University of Bristol', sub: 'PhD Student Visitor', detail: 'Trustworthy AI for transport.' },
     { when: 'Jul 2020 — Sep 2021', title: "Institut d'Estudis Espacials de Catalunya (IEEC)", sub: 'External Collaborator', detail: 'Automated data preprocessing pipelines for gravitational wave data. ANN architectures for overlapping gravitational wave source estimation.' },
