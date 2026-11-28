@@ -9,6 +9,7 @@ The site is plain HTML, CSS and JavaScript. It has no build step.
 - `data.js` — all the content: bio, news, publications, talks, education, experience and teaching.
 - `main.js` — the script that writes the content of `data.js` into the page.
 - `styles.css` — the layout, the type and the colors.
+- `network.js` — the animated network in the background. It uses a stochastic block model for the graph and a noisy voter model for the node colors.
 - `assets/img/` — the photo and the icon.
 
 ## Change the content
