@@ -88,7 +88,6 @@
     { id: 'research', label: 'Research Experience', short: 'Research', items: CV.research, item: entry },
     { id: 'work', label: 'Work Experience', short: 'Work', items: CV.work, item: entry },
     { id: 'teaching', label: 'Teaching', items: CV.teaching, item: entry },
-    { id: 'awards', label: 'Awards', items: CV.awards, item: entry },
   ].filter((s) => s.items && s.items.length);
 
   $('sections').innerHTML = SECTIONS.map((s) => {
@@ -114,13 +113,42 @@
     btn.textContent = open ? 'show less' : `+${btn.dataset.rest} more`;
   });
 
+  // ---- Theme button ----
+  // The script in <head> sets the first theme. A click saves the choice.
+  const root = document.documentElement;
+  const toggle = $('theme-toggle');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const setTheme = (theme) => {
+    root.dataset.theme = theme;
+    const next = theme === 'dark' ? 'light' : 'dark';
+    toggle.setAttribute('aria-label', `Switch to ${next} theme`);
+    toggle.title = `Switch to ${next} theme`;
+  };
+
+  const savedTheme = () => {
+    try { return localStorage.getItem('theme'); } catch (e) { return null; }
+  };
+
+  setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+
+  toggle.addEventListener('click', () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(theme);
+    try { localStorage.setItem('theme', theme); } catch (e) { /* the choice lasts for this page only */ }
+  });
+
+  // Follow the system setting until the visitor makes a choice.
+  systemDark.addEventListener('change', (ev) => {
+    if (!savedTheme()) setTheme(ev.matches ? 'dark' : 'light');
+  });
+
   // ---- Side rail ----
   const rail = $('rail');
   rail.innerHTML = [{ id: 'about', label: 'About' }].concat(SECTIONS)
     .map((s) => `<a href="#${s.id}" data-target="${s.id}"><span class="tick"></span><span>${esc(s.short || s.label)}</span></a>`)
     .join('');
 
-  const railWrap = rail.parentElement;
   const page = document.querySelector('.page');
   const secs = [...document.querySelectorAll('section[data-sec]')];
   const links = [...rail.querySelectorAll('a')];
@@ -129,7 +157,9 @@
   const fit = () => {
     const textLeft = page.getBoundingClientRect().left + parseFloat(getComputedStyle(page).paddingLeft);
     const railRight = rail.offsetLeft + rail.offsetWidth;
-    railWrap.classList.toggle('no-room', railRight + 16 > textLeft);
+    // A rail with no width is hidden by CSS (phones): treat it as no room.
+    const noRoom = rail.offsetWidth === 0 || railRight + 16 > textLeft;
+    document.body.classList.toggle('no-room', noRoom);
   };
 
   const update = () => {

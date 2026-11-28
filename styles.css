@@ -29,8 +29,25 @@
   --page-max-width: 720px;
 }
 
+/* The theme button sets data-theme on <html>. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141413;
+  --fg: #e8e6e1;
+  --muted: #8f8c85;
+  --rule: #2c2b28;
+  --tick: #55534e;
+  --photo-bg: #2c2b28;
+  --hover-bg: rgba(255, 255, 255, 0.03);
+  /* Lighter tint of the same hue, for contrast on the dark background */
+  --accent: #929bf5;
+  --accent-bg: #222546;
+}
+
+/* Without JavaScript, follow the system setting. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --bg: #141413;
     --fg: #e8e6e1;
     --muted: #8f8c85;
@@ -38,7 +55,6 @@
     --tick: #55534e;
     --photo-bg: #2c2b28;
     --hover-bg: rgba(255, 255, 255, 0.03);
-    /* Lighter tint of the same hue, for contrast on the dark background */
     --accent: #929bf5;
     --accent-bg: #222546;
   }
@@ -170,7 +186,12 @@ a:hover { text-decoration: underline; }
 }
 
 /* ---- About ---- */
-.about-body p { margin: 0 0 16px; }
+.about-body p {
+  margin: 0 0 16px;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
 .about-body p:last-child { margin-bottom: 0; }
 
 /* ---- Sections ---- */
@@ -256,9 +277,38 @@ footer {
   color: var(--muted);
 }
 
-/* ---- Hide the rail when it does not fit beside the column ----
-   main.js adds .no-room after it measures the free space. */
-.rail-wrap.no-room .rail { visibility: hidden; }
+/* ---- Theme button ---- */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .18s, border-color .18s;
+}
+.theme-toggle:hover { color: var(--fg); border-color: var(--muted); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 16px; height: 16px; }
+/* Show the moon in light mode and the sun in dark mode. */
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* ---- No room at the left of the text column ----
+   main.js adds .no-room to <body> after it measures the free space.
+   The rail hides, and the theme button scrolls with the page. */
+body.no-room .rail { visibility: hidden; }
+body.no-room .theme-toggle { position: absolute; }
 
 /* ---- Mobile ---- */
 @media (max-width: 640px) {
@@ -274,5 +324,6 @@ footer {
   .news-grid .date { font-size: 12px; }
   .news-grid .date:not(:first-child) { margin-top: 10px; }
   .rail-wrap { display: none; }
+  .theme-toggle { top: 16px; left: 16px; }
   footer { flex-direction: column; gap: 6px; }
 }

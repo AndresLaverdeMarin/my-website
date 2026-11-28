@@ -6,7 +6,7 @@ The site is plain HTML, CSS and JavaScript. It has no build step.
 ## Files
 
 - `index.html` — the page skeleton.
-- `data.js` — all the content: bio, news, publications, talks, experience and awards.
+- `data.js` — all the content: bio, news, publications, talks, education, experience and teaching.
 - `main.js` — the script that writes the content of `data.js` into the page.
 - `styles.css` — the layout, the type and the colors.
 - `assets/img/` — the photo and the icon.

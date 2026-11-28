@@ -12,7 +12,7 @@ window.CV = {
   name: 'Andres L. Marin',
   // The site shows this name in bold in every author list.
   me: 'Andres L. Marin',
-  role: 'AI Scientist & Postdoctoral Researcher',
+  role: 'Postdoctoral Researcher',
   photo: 'assets/img/photo.jpg',
   updated: 'November 2026',
 
@@ -25,19 +25,26 @@ window.CV = {
   ],
 
   about: [
-    "Doctor in AI from the Universitat Politècnica de València (VRAIN Institute) and Scientific Project Officer at the European Commission's [Joint Research Centre](https://joint-research-centre.ec.europa.eu/what-we-do/scientific-activities-area/climate-energy-and-mobility_en), with an associated position at the [Social and Behavioral Data Science Lab](https://www.polver.uni-konstanz.de/social-data-science-lab/) (University of Konstanz). I work on AI and social data science applied to sustainable transport, from public discourse analysis to behavioral modeling. Background in Theoretical Physics and AI, with experience in machine learning, deep learning, and NLP.",
-    "Going forward, I'm increasingly focused on social data science: understanding how public discourse, opinion dynamics, and collective behavior shape and policy decisions. I'm particularly interested in applying computational methods like topic modeling, sentiment analysis, and opinion dynamics models rooted in statistical physics to study how societies engage with sustainability transitions. My goal is to produce research that informs evidence-based policy, especially within the European context.",
+    "I am a Scientific Project Officer at the [Joint Research Centre](https://joint-research-centre.ec.europa.eu/what-we-do/scientific-activities-area/climate-energy-and-mobility_en) of the European Commission. I am also an associated researcher at the [Social and Behavioral Data Science Lab](https://www.polver.uni-konstanz.de/social-data-science-lab/), University of Konstanz. I hold a Ph.D. in Computer Science from the Universitat Politècnica de València (VRAIN), with a background in Theoretical Physics and Data Science. My research is in **computational social science**: public discourse, opinion dynamics and collective behavior. My methods are natural language processing, large language models as measurement instruments, and opinion dynamics models from statistical physics. Applications of my work include sustainable transport and evidence for European policy.",
   ],
 
   // Newest first.
   news: [
     { date: 'May 2026', text: 'Gave the talk [LLMs as a Reader: Extracting Topics from Text](#talks) at the MeToD workshop, University of Calabria.' },
-    { date: 'Oct 2025', text: 'Started a research visit at the Social Data Science Lab, University of Konstanz.' },
-    { date: 'Nov 2022', text: 'My PhD project was selected in the top 10 of the TRA VISIONS Young Researcher Competition.' },
-  ],
+    { date: 'Oct 2025', text: 'Started a research visit at the Social Data Science Lab, University of Konstanz.' },  ],
 
   // Newest first. "venue" accepts *italic* and **bold**.
   publications: [
+    {
+      title: 'Collective Behavior of AI Agents: the Case of Moltbook',
+      authors: ['Giordano De Marzo', 'Andres L. Marin', 'David Garcia'],
+      venue: '*arXiv preprint* 2602.09270',
+      year: 2026,
+      links: [
+        { label: 'arxiv', url: 'https://arxiv.org/abs/2602.09270' },
+        { label: 'pdf', url: 'https://arxiv.org/pdf/2602.09270' },
+      ],
+    },
     {
       title: 'Comparative Analysis of Public and Expert Perceptions of Electrified Vehicles in the European Union',
       authors: ['Andromachi Mourtzouchou', 'Andres L. Marin', 'Lorenzo Laveneziana', 'Alessandro Tansini', 'Jaime Suarez', 'Ada Garus', 'Monica Grosso', 'Fernando Martinez-Plumed', 'Ruben Cordera', 'Georgios Fontaras', 'Biagio Ciuffo'],
@@ -149,7 +156,7 @@ window.CV = {
       venue: 'BSc thesis, *Universitat de Barcelona*',
       year: 2018,
       links: [
-        { label: 'paper', url: 'http://diposit.ub.edu/dspace/handle/2445/125075' },
+        { label: 'paper', url: 'https://diposit.ub.edu/items/a34dc0f9-509b-4b0e-b4b6-e96808d40d22' },
       ],
     },
   ],
@@ -171,10 +178,10 @@ window.CV = {
   // Entry fields: when, title, sub, detail. "detail" keeps line breaks.
   education: [
     // TODO: add the end date of the PhD (for example 'Dec 2021 — 2025').
-    { when: 'Dec 2021 —', title: 'Universitat Politècnica de València (UPV)', sub: 'PhD in Computer Science', detail: 'The gap between laboratory and real-world vehicle performance, studied with AI: energy consumption modeling, driver behavior analysis and NLP-based public perception studies.' },
-    { when: '2019 — 2020', title: 'Universitat Oberta de Catalunya', sub: 'MSc in Data Science', detail: 'Neural networks to search for Galactic Binaries in LISA synthetic data.' },
-    { when: '2019 — 2020', title: "Institut d'Estudis Espacials de Catalunya (IEEC)", sub: 'MSc in Space Studies (AI specialization)', detail: 'AI application in search of galactic binaries in LISA data.' },
-    { when: '2012 — 2019', title: 'Universitat de Barcelona', sub: 'BSc in Physics', detail: 'Thesis on quantum percolation in complex networks.' },
+    { when: 'Dec 2021 —', title: 'Universitat Politècnica de València (UPV)', sub: 'PhD in Computer Science', detail: 'My PhD research combined **AI** and **computational social science**. I used natural language processing to measure public perception of electric vehicles. I used deep learning and reinforcement learning to model driver behavior. Applications include real-world vehicle energy consumption.' },
+    { when: '2019 — 2020', title: 'Universitat Oberta de Catalunya', sub: 'MSc in Data Science', detail: 'Neural networks to search for Galactic Binaries in [LISA Pathfinder](https://www.esa.int/missions/about-us/directorates/science/lisa-pathfinder-overview) synthetic data.' },
+    { when: '2019 — 2020', title: "Institut d'Estudis Espacials de Catalunya (IEEC)", sub: 'MSc in Space Studies (AI specialization)', detail: 'AI application in search of galactic binaries in [LISA Pathfinder](https://www.esa.int/missions/about-us/directorates/science/lisa-pathfinder-overview) data.' },
+    { when: '2012 — 2019', title: 'Universitat de Barcelona', sub: 'BSc in Theoretical Physics', detail: '[Thesis](https://diposit.ub.edu/items/a34dc0f9-509b-4b0e-b4b6-e96808d40d22) on quantum percolation in complex networks.' },
   ],
 
   research: [
@@ -191,11 +198,5 @@ window.CV = {
 
   teaching: [
     { when: 'Sep 2021 — Jul 2023', title: 'Universitat Oberta de Catalunya', sub: 'Data Science Programming Lecturer', detail: 'Course materials and coding exercises with Python, Pandas, Scikit-learn and TensorFlow/PyTorch.' },
-  ],
-
-  awards: [
-    { when: 'Nov 2022', title: 'Young Researcher Competition — Top 10 PhD projects in road transportation', sub: 'TRA VISIONS' },
-    { when: 'Feb 2020', title: 'Amadeus for Developers Award for Best Technology Solution', sub: 'Amadeus', detail: 'Best technological solution with Amadeus APIs, with the Ecofriendfly project.' },
-    { when: 'Feb 2020', title: '1st Prize — Barcelona Miro in CUBE Hackathon', sub: 'Miro in CUBE', detail: 'First prize with the Ecofriendfly project.' },
   ],
 };
