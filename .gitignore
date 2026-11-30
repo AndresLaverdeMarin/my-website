@@ -12,3 +12,6 @@ CLAUDE.md
 
 # Claude Code
 .claude/
+
+# Netlify build output
+public/

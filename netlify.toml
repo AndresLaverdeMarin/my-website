@@ -1,9 +1,11 @@
 # Netlify settings for https://anderslaverdemarin.org
 #
-# The site is plain HTML, CSS and JavaScript. It has no build step,
-# so Netlify publishes the repository folder as it is.
+# The site is plain HTML, CSS and JavaScript. It has no real build step.
+# The command copies the site files into "public", and Netlify publishes that folder.
+# Netlify does not accept the repository root as the publish folder here: it then
+# looks for the dashboard folder "public" and the deploy fails.
 # The settings in this file replace the build settings in the Netlify dashboard.
 
 [build]
-  publish = "."
-  command = "echo 'Static site: no build step'"
+  publish = "public"
+  command = "rm -rf public && mkdir public && cp -r *.html *.js *.css assets public/"

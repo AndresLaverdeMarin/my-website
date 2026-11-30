@@ -42,7 +42,8 @@ The site has two hosts. Both publish the `main` branch.
 
 ### Netlify: <https://anderslaverdemarin.org>
 
-- The file `netlify.toml` tells Netlify to publish the folder as it is, with no build step.
+- The file `netlify.toml` tells Netlify to copy the site files into `public/` and to publish that folder.
+- Git ignores `public/`, because Netlify makes it on each build.
 - The settings in `netlify.toml` replace the build settings in the Netlify dashboard.
 - Netlify DNS holds the DNS records of the domain.
 
