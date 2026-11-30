@@ -38,6 +38,16 @@ Then open <http://localhost:8000> in a browser.
 
 ## Publish the site
 
+The site has two hosts. Both publish the `main` branch.
+
+### Netlify: <https://anderslaverdemarin.org>
+
+- The file `netlify.toml` tells Netlify to publish the folder as it is, with no build step.
+- The settings in `netlify.toml` replace the build settings in the Netlify dashboard.
+- Netlify DNS holds the DNS records of the domain.
+
+### GitHub Pages: <https://andreslaverdemarin.github.io/my-website/>
+
 The workflow `.github/workflows/deploy.yml` publishes the site to GitHub Pages.
 It starts on each push to the `main` branch.
 

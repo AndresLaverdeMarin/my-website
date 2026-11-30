@@ -1,0 +1,9 @@
+# Netlify settings for https://anderslaverdemarin.org
+#
+# The site is plain HTML, CSS and JavaScript. It has no build step,
+# so Netlify publishes the repository folder as it is.
+# The settings in this file replace the build settings in the Netlify dashboard.
+
+[build]
+  publish = "."
+  command = "echo 'Static site: no build step'"
